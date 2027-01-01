@@ -1,0 +1,11 @@
+{
+  "name": "canales",
+  "private": true,
+  "description": "Cycle through a list of YouTube livestreams.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

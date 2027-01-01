@@ -1,0 +1,119 @@
+/* Barebones, early-web look borrowed from Paraje: Times, web-safe colors,
+   square edges. The stream always fills the window; the sidebar sits over it.
+   "light off" sets data-light="off" on <html> and swaps the color variables. */
+
+:root {
+  --bg: white;
+  --text: black;
+  --link: blue;
+  --muted: gray;
+  --line: black;
+  --warn: maroon;
+  --side: min(320px, 100vw - 24px);
+  color-scheme: light;
+}
+:root[data-light="off"] {
+  --bg: black;
+  --text: white;
+  --link: #6699ff;
+  --muted: #999999;
+  --line: white;
+  --warn: #ff6666;
+  color-scheme: dark;
+}
+
+body {
+  font-family: Times, "Times New Roman", serif;
+  font-size: 16px;
+  color: var(--text);
+  background: black;
+  margin: 0;
+  overflow: hidden;
+}
+::selection { background: navy; color: white; }
+
+/* Type, as in Paraje: 32px title, 16px body, 13px for everything secondary.
+   Arial for controls, Times for reading text. */
+.arial { font-family: Arial, Helvetica, sans-serif; }
+.small { font-size: 13px; }
+.gray { color: var(--muted); }
+.warn { color: var(--warn); }
+
+/* Buttons that look like plain links. */
+nav button, button.link {
+  font: inherit; color: var(--link); background: none; border: 0; padding: 0; cursor: pointer;
+}
+nav button:hover, button.link:hover { color: var(--text); }
+button:focus-visible { outline: 1px dotted var(--text); outline-offset: 1px; }
+
+/* ---- The stream ------------------------------------------------------------ */
+#stage, #stage iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+#stage.empty iframe { visibility: hidden; }
+#stage-message {
+  position: absolute; inset: 0; margin: 0; padding: 16px;
+  display: grid; place-items: center; text-align: center; color: #999999;
+}
+#stage:not(.empty) #stage-message { display: none; }
+/* Otherwise the stream swallows the mouse when a drag strays over it. */
+body.dragging #stage { pointer-events: none; }
+body.dragging { cursor: grabbing; user-select: none; }
+
+/* ---- Sidebar --------------------------------------------------------------- */
+#side {
+  position: fixed; inset: 0 auto 0 0; width: var(--side); box-sizing: border-box;
+  overflow-y: auto; scrollbar-width: thin; padding: 8px;
+  background: var(--bg); border-right: 1px solid var(--line);
+}
+body.closed #side { display: none; }
+
+h1 { font-size: 32px; font-weight: normal; margin: 0; }
+nav { line-height: 1.8; margin-top: 2px; }
+nav button { margin-right: 12px; }
+
+#settings { margin-top: 8px; }
+#settings > label { margin-right: 10px; white-space: nowrap; }
+#settings input[type="radio"] { margin: 0 2px 0 0; vertical-align: -2px; }
+#interval { margin: 8px 0 0; }
+#interval.off { visibility: hidden; }
+#every { width: 7ch; }
+#every, #unit, #add input, #add button {
+  font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 0; padding: 2px 4px; margin: 0; box-sizing: border-box;
+}
+.now { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.now button { flex: none; }
+
+/* The small marker on the left edge that shows and hides the sidebar. */
+#tab {
+  position: fixed; top: 50%; left: 0; transform: translateY(-50%);
+  width: 16px; height: 48px; padding: 0; cursor: pointer;
+  font: 13px Arial, Helvetica, sans-serif; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-left: 0; border-radius: 0;
+}
+body:not(.closed) #tab { left: calc(var(--side) - 1px); }
+body.closed #tab { opacity: 0.5; }
+body.closed #tab:hover, body.closed #tab:focus-visible { opacity: 1; }
+
+/* ---- List ------------------------------------------------------------------ */
+#list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+#list li {
+  display: flex; align-items: flex-start; gap: 6px; padding: 5px 0;
+  border-bottom: 1px solid var(--line); background: var(--bg);
+}
+#list li.held { background: var(--text); color: var(--bg); }
+#list li.held .grip, #list li.held .pick, #list li.held .pick span, #list li.held .remove { color: inherit; }
+#list .grip {
+  font: 13px Arial, Helvetica, sans-serif; line-height: 18px; color: var(--muted);
+  background: none; border: 0; padding: 0 3px; cursor: grab; touch-action: none;
+}
+#list .pick { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; }
+#list .pick .small { display: block; }
+#list .current .pick { color: var(--text); }
+#list .current .pick::before { content: "→ "; }
+#list .remove { font: 16px Arial, Helvetica, sans-serif; line-height: 18px; padding: 0 4px; }
+
+#add { display: flex; margin-top: 8px; }
+#add input { flex: 1; min-width: 0; height: 29px; }
+#add button { border-left: 0; padding: 0 8px; font: 13px Arial, Helvetica, sans-serif; cursor: pointer; }
+#add button:disabled { color: var(--muted); cursor: default; }
+#add-message { margin: 4px 0 0; }

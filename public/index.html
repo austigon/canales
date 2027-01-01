@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canales</title>
+<link rel="icon" href="icon.svg">
+<script>
+  // Restore "light off" before the first paint, so dark mode doesn't flash white.
+  try { document.documentElement.dataset.light = localStorage.getItem("canales-light") || ""; } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="stage">
+  <div id="player"></div>
+  <p id="stage-message"></p>
+</main>
+
+<aside id="side">
+  <h1>Canales</h1>
+  <nav class="arial">
+    <button type="button" id="light">light off</button>
+    <button type="button" id="sound">sound on</button>
+    <button type="button" id="fullscreen">fullscreen</button>
+  </nav>
+
+  <form id="settings" class="small arial">
+    <label><input type="radio" name="mode" value="order"> in order</label>
+    <label><input type="radio" name="mode" value="shuffle"> shuffled</label>
+    <label><input type="radio" name="mode" value="stay"> stay on one</label>
+    <p id="interval">
+      <label for="every">switch every</label>
+      <input id="every" type="number" min="1" step="any" required>
+      <select id="unit" aria-label="Unit of time">
+        <option value="1">seconds</option>
+        <option value="60">minutes</option>
+        <option value="3600">hours</option>
+      </select>
+    </p>
+  </form>
+  <p class="small arial now"><span id="status" class="gray" role="status"></span>
+    <button type="button" id="next" class="link">next →</button></p>
+
+  <ol id="list"></ol>
+
+  <form id="add" autocomplete="off">
+    <input id="url" type="text" inputmode="url" spellcheck="false"
+      placeholder="paste a YouTube livestream link" aria-label="YouTube livestream link" aria-describedby="add-message">
+    <button type="submit">add</button>
+  </form>
+  <p id="add-message" class="small" role="alert"></p>
+</aside>
+
+<button type="button" id="tab" aria-controls="side"></button>
+</body>
+</html>
