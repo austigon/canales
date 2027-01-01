@@ -26,3 +26,7 @@ Each stream is checked again just before it's shown. One that has ended is marke
 - `youtube.js` reads the link and the YouTube page behind it. There's no API key. It relies on data inside YouTube's pages, so if every link starts failing, look there first.
 - `public/app.js` has the list, the timer and YouTube's embedded player.
 - `npm test` checks the link and page reading, without a network.
+
+## License
+
+[MIT](LICENSE)

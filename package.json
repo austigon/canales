@@ -1,6 +1,7 @@
 {
   "name": "canales",
   "private": true,
+  "license": "MIT",
   "description": "Cycle through a list of YouTube livestreams.",
   "type": "module",
   "scripts": {
